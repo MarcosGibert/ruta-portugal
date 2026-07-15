@@ -942,6 +942,36 @@ html&gt;body{padding:0}&lt;/style&gt;
     border: 1px solid var(--border);
   }
 
+  #trip-north-portugal-2026-mobile .alt-title {
+    margin-top: 0.85rem;
+  }
+
+  #trip-north-portugal-2026-mobile .alt-list {
+    margin: 0.4rem 0 0;
+    padding-left: 1.15rem;
+  }
+
+  #trip-north-portugal-2026-mobile .alt-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  #trip-north-portugal-2026-mobile .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  #trip-north-portugal-2026-mobile .alt-switch {
+    align-self: center;
+  }
+
+  #trip-north-portugal-2026-mobile .trip-marker.alt {
+    background: var(--popover);
+    color: var(--marker-color);
+    border: 2px dashed var(--marker-color);
+  }
+
   #trip-north-portugal-2026-mobile .empty-map-tile {
     width: 256px;
     height: 256px;
@@ -1064,6 +1094,10 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;option value=&quot;both&quot;&gt;Mostrar las dos&lt;/option&gt;
       &lt;/select&gt;
     &lt;/label&gt;
+    &lt;div class=&quot;form-check form-switch alt-switch&quot;&gt;
+      &lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; id=&quot;alt-toggle&quot;&gt;
+      &lt;label class=&quot;form-check-label&quot; for=&quot;alt-toggle&quot;&gt;Ver planes alternativos&lt;/label&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 
   &lt;div class=&quot;map-shell&quot;&gt;
@@ -1080,8 +1114,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     const mapNode = document.getElementById(&#x27;trip-map&#x27;);
     const detailsNode = document.getElementById(&#x27;trip-details&#x27;);
     const walkChoice = document.getElementById(&#x27;walk-choice&#x27;);
+    const altToggle = document.getElementById(&#x27;alt-toggle&#x27;);
 
-    if (!root || !mapNode || !detailsNode || !walkChoice || !window.L) {
+    if (!root || !mapNode || !detailsNode || !walkChoice || !altToggle || !window.L) {
       if (detailsNode) detailsNode.textContent = &#x27;No se ha podido cargar el mapa.&#x27;;
       return;
     }
@@ -1145,42 +1180,97 @@ html&gt;body{padding:0}&lt;/style&gt;
         title: &#x27;Vista general del viaje&#x27;,
         metrics: [&#x27;450 km en coche&#x27;, &#x27;8 h 39 min estimadas&#x27;, &#x27;5 jornadas&#x27;],
         stops: [&#x27;Ponte de Lima&#x27;, &#x27;Sistelo&#x27;, &#x27;Soajo + Lindoso&#x27;, &#x27;Peneda-Gerês&#x27;, &#x27;Vigo&#x27;],
-        note: &#x27;Los tiempos de conducción proceden de OSRM y no incluyen tráfico, aparcamiento ni paradas.&#x27;
+        note: &#x27;Los tiempos de conducción proceden de OSRM y no incluyen tráfico, aparcamiento ni paradas. Activad «Ver planes alternativos» para mostrar en el mapa las opciones extra de cada día (marcadores discontinuos).&#x27;,
+        alternatives: [
+          &#x27;Cada día incluye un plan B por si llueve, hace demasiado calor o el grupo pide un ritmo más tranquilo.&#x27;,
+          &#x27;Las praias fluviales (Ponte da Barca, Valeta) funcionan como comodín de tarde cualquier día de la semana.&#x27;,
+          &#x27;Llevad siempre agua, gorra y calzado cerrado: agosto en el Minho combina calor seco con senderos de piedra.&#x27;
+        ],
+        links: [
+          { label: &#x27;Alto Minho (turismo)&#x27;, url: &#x27;https://www.altominho.pt/&#x27; },
+          { label: &#x27;Parque Nacional Peneda-Gerês&#x27;, url: &#x27;https://natural.pt/&#x27; },
+          { label: &#x27;Turismo de Vigo&#x27;, url: &#x27;https://www.turismodevigo.org/&#x27; }
+        ]
       },
       1: {
         eyebrow: &#x27;Martes 18 de agosto&#x27;,
         title: &#x27;Llegada por Vigo y paseo en Ponte de Lima&#x27;,
         metrics: [&#x27;81 km&#x27;, &#x27;1 h 13 min de coche&#x27;, &#x27;2–3 h de visita&#x27;],
         stops: [&#x27;Aeropuerto de Vigo&#x27;, &#x27;Ponte de Lima&#x27;, &#x27;Quinta de Fonte Coberta&#x27;],
-        note: &#x27;Vuelo previsto a las 09:05. Tras recoger el coche, el casco histórico y el puente de Ponte de Lima quedan de camino al alojamiento.&#x27;
+        note: &#x27;Vuelo previsto a las 09:05. Tras recoger el coche, el casco histórico y el puente de Ponte de Lima quedan de camino al alojamiento.&#x27;,
+        alternatives: [
+          &#x27;Valença: parada de ~1 h en la fortaleza abaluartada, con desvío mínimo desde la A3 al salir de Vigo.&#x27;,
+          &#x27;Viana do Castelo: desvío costero de unos 30 min para subir a Santa Luzia (funicular o carretera) y comer con vistas al Lima.&#x27;,
+          &#x27;Tarde tranquila: paseo por el centro de Ponte da Barca y baño en su praia fluvial, a 5 min de la quinta.&#x27;
+        ],
+        links: [
+          { label: &#x27;Ponte de Lima&#x27;, url: &#x27;https://www.visitepontedelima.pt/&#x27; },
+          { label: &#x27;Alto Minho&#x27;, url: &#x27;https://www.altominho.pt/&#x27; }
+        ]
       },
       2: {
         eyebrow: &#x27;Miércoles 19 de agosto&#x27;,
         title: &#x27;Sistelo, miradores y pasarelas&#x27;,
         metrics: [&#x27;66 km&#x27;, &#x27;1 h 19 min de coche&#x27;, &#x27;PR25: 1 h&#x27;],
         stops: [&#x27;Quinta&#x27;, &#x27;Sistelo&#x27;, &#x27;PR25 Passadiços&#x27;, &#x27;Miradouro dos Socalcos&#x27;, &#x27;Quinta&#x27;],
-        note: &#x27;PR25 es la opción familiar recomendada. PR24 añade terrazas, desnivel y unas 2 h 18 min de marcha; se puede elegir arriba.&#x27;
+        note: &#x27;PR25 es la opción familiar recomendada. PR24 añade terrazas, desnivel y unas 2 h 18 min de marcha; se puede elegir arriba.&#x27;,
+        alternatives: [
+          &#x27;Ecovia do Vez: tramo llano junto al río desde la ponte medieval de Vilela, alternativa suave (ida y vuelta a medida) a los PR de Sistelo.&#x27;,
+          &#x27;Baño de tarde en la Praia Fluvial da Valeta, en pleno centro de Arcos de Valdevez, con parque infantil y cafés.&#x27;,
+          &#x27;Si el calor aprieta: subir temprano en coche al Miradouro dos Socalcos y limitar la caminata al PR25.&#x27;
+        ],
+        links: [
+          { label: &#x27;Sistelo (Visit Arcos)&#x27;, url: &#x27;https://www.visitarcos.pt/&#x27; },
+          { label: &#x27;Ecovia do Vez&#x27;, url: &#x27;https://www.ecoviadovez.com/&#x27; }
+        ]
       },
       3: {
         eyebrow: &#x27;Jueves 20 de agosto&#x27;,
         title: &#x27;Espigueiros, castillo y embalse&#x27;,
         metrics: [&#x27;77 km&#x27;, &#x27;1 h 30 min de coche&#x27;, &#x27;4–6 h de visitas&#x27;],
         stops: [&#x27;Quinta&#x27;, &#x27;Soajo&#x27;, &#x27;Lindoso&#x27;, &#x27;Alto Lindoso&#x27;, &#x27;Quinta&#x27;],
-        note: &#x27;Conviene comenzar por Soajo y continuar hacia Lindoso: el regreso a la casa queda más directo al final del circuito.&#x27;
+        note: &#x27;Conviene comenzar por Soajo y continuar hacia Lindoso: el regreso a la casa queda más directo al final del circuito.&#x27;,
+        alternatives: [
+          &#x27;Mosteiro de Ermelo: desvío corto de camino a Soajo para ver el románico junto al Vez, con la antigua central del Lindoso al lado.&#x27;,
+          &#x27;Baño en el Lima: la praia fluvial de Ponte da Barca funciona como cierre fresco del circuito al volver.&#x27;,
+          &#x27;Versión reducida: solo Soajo y los espigueiros de Lindoso, dejando la presa del Alto Lindoso para otra tarde.&#x27;
+        ],
+        links: [
+          { label: &#x27;Visit Arcos de Valdevez&#x27;, url: &#x27;https://www.visitarcos.pt/&#x27; },
+          { label: &#x27;Alto Minho&#x27;, url: &#x27;https://www.altominho.pt/&#x27; }
+        ]
       },
       4: {
         eyebrow: &#x27;Viernes 21 de agosto&#x27;,
         title: &#x27;Peneda-Gerês occidental&#x27;,
         metrics: [&#x27;118 km&#x27;, &#x27;2 h 43 min de coche&#x27;, &#x27;Jornada completa&#x27;],
         stops: [&#x27;Quinta&#x27;, &#x27;Porta do Mezio&#x27;, &#x27;Santuário da Peneda&#x27;, &#x27;Lamas de Mouro&#x27;, &#x27;Quinta&#x27;],
-        note: &#x27;Es el día de carretera de montaña. La vuelta desde Lamas de Mouro ronda 1 h 20 min; mejor iniciar temprano y llevar agua.&#x27;
+        note: &#x27;Es el día de carretera de montaña. La vuelta desde Lamas de Mouro ronda 1 h 20 min; mejor iniciar temprano y llevar agua.&#x27;,
+        alternatives: [
+          &#x27;Castro Laboreiro: subida corta (15–20 min, empinada y sin sombra) al castillo, con algunas de las mejores vistas del parque; encaja tras Lamas de Mouro.&#x27;,
+          &#x27;Melgaço: paseo por la villa y cata gratuita en el Solar do Alvarinho como cierre alternativo del día.&#x27;,
+          &#x27;Día suave: mañana completa en Porta do Mezio (arborismo, karts a pedales, parque de biodiversidad, miradores) sin carretera de montaña.&#x27;
+        ],
+        links: [
+          { label: &#x27;Porta do Mezio&#x27;, url: &#x27;https://portadomezio.pt/&#x27; },
+          { label: &#x27;Melgaço (municipio)&#x27;, url: &#x27;https://www.cm-melgaco.pt/&#x27; }
+        ]
       },
       5: {
         eyebrow: &#x27;Sábado 22 de agosto&#x27;,
         title: &#x27;Vigo antes del vuelo de regreso&#x27;,
         metrics: [&#x27;108 km&#x27;, &#x27;1 h 54 min de coche&#x27;, &#x27;Coche a las 20:00&#x27;],
         stops: [&#x27;Quinta&#x27;, &#x27;Casco Vello&#x27;, &#x27;Monte do Castro&#x27;, &#x27;Samil&#x27;, &#x27;Aeropuerto de Vigo&#x27;],
-        note: &#x27;Tras el check-out, aparcad una sola vez para Casco Vello y O Castro. Samil funciona como última parada; dejad margen para repostar y devolver el coche antes del vuelo de las 22:05.&#x27;
+        note: &#x27;Tras el check-out, aparcad una sola vez para Casco Vello y O Castro. Samil funciona como última parada; dejad margen para repostar y devolver el coche antes del vuelo de las 22:05.&#x27;,
+        alternatives: [
+          &#x27;Illas Cíes: plan de día completo solo si se reservan con antelación autorización de la Xunta y ferry; el regreso de tarde deja el margen justo para el vuelo de las 22:05.&#x27;,
+          &#x27;Museo do Mar de Galicia: opción cubierta junto a Samil (con pequeño acuario) si el día sale nublado o llueve.&#x27;,
+          &#x27;Parque de Castrelos: sombra, jardines y el Pazo Quiñones de León como pausa tranquila antes de devolver el coche.&#x27;
+        ],
+        links: [
+          { label: &#x27;Turismo de Vigo&#x27;, url: &#x27;https://www.turismodevigo.org/&#x27; },
+          { label: &#x27;Autorización Illas Cíes&#x27;, url: &#x27;https://autorizacionillasatlanticas.xunta.gal/&#x27; }
+        ]
       }
     };
 
@@ -1215,19 +1305,22 @@ html&gt;body{padding:0}&lt;/style&gt;
         id: &#x27;miradouro&#x27;, name: &#x27;Miradouro dos Socalcos&#x27;, days: [2], lat: 41.9798861, lon: -8.3493846, label: &#x27;2&#x27;,
         category: &#x27;Mirador&#x27;, visit: &#x27;20–30 min&#x27;, image: &#x27;sistelo&#x27;,
         description: &#x27;Vista frontal sobre las terrazas de Porto Cova y el valle del Vez, la imagen más característica de Sistelo.&#x27;,
-        tip: &#x27;La carretera final es estrecha; si no apetece mover el coche, priorizad las vistas del PR24 desde Padrão.&#x27;
+        tip: &#x27;La carretera final es estrecha; si no apetece mover el coche, priorizad las vistas del PR24 desde Padrão.&#x27;,
+        info: &#x27;https://www.visitarcos.pt/&#x27;
       },
       {
         id: &#x27;soajo&#x27;, name: &#x27;Espigueiros de Soajo&#x27;, days: [3], lat: 41.8723166, lon: -8.2621855, label: &#x27;3&#x27;,
         category: &#x27;Patrimonio rural&#x27;, visit: &#x27;45–60 min&#x27;, image: &#x27;soajo&#x27;,
         description: &#x27;Eira comunitaria con espigueiros de granito elevados sobre pilares para preservar el grano.&#x27;,
-        tip: &#x27;El conjunto está al borde del pueblo; combinadlo con un paseo breve por la plaza y las calles de Soajo.&#x27;
+        tip: &#x27;El conjunto está al borde del pueblo; combinadlo con un paseo breve por la plaza y las calles de Soajo.&#x27;,
+        info: &#x27;https://www.visitarcos.pt/&#x27;
       },
       {
         id: &#x27;lindoso&#x27;, name: &#x27;Castelo de Lindoso y espigueiros&#x27;, days: [3], lat: 41.8670575, lon: -8.1994049, label: &#x27;3&#x27;,
         category: &#x27;Castillo y patrimonio&#x27;, visit: &#x27;1 h–1 h 30 min&#x27;, image: &#x27;lindoso&#x27;,
         description: &#x27;Fortaleza fronteriza con vistas al valle y uno de los mayores conjuntos de espigueiros de la región.&#x27;,
-        tip: &#x27;La eira de los espigueiros queda junto al castillo; reservad tiempo para recorrer ambos sin mover el coche.&#x27;
+        tip: &#x27;La eira de los espigueiros queda junto al castillo; reservad tiempo para recorrer ambos sin mover el coche.&#x27;,
+        info: &#x27;https://www.altominho.pt/&#x27;
       },
       {
         id: &#x27;alto-lindoso&#x27;, name: &#x27;Barragem do Alto Lindoso&#x27;, days: [3], lat: 41.8719662, lon: -8.2025286, label: &#x27;3&#x27;,
@@ -1239,19 +1332,22 @@ html&gt;body{padding:0}&lt;/style&gt;
         id: &#x27;mezio&#x27;, name: &#x27;Porta do Mezio&#x27;, days: [4], lat: 41.8848196, lon: -8.3130847, label: &#x27;4&#x27;,
         category: &#x27;Entrada al parque&#x27;, visit: &#x27;1 h–2 h&#x27;, image: &#x27;mezio&#x27;,
         description: &#x27;Centro de acogida del Parque Nacional con senderos cortos, miradores y paisaje de montaña.&#x27;,
-        tip: &#x27;Es la mejor primera parada para confirmar el estado de accesos y escoger un paseo corto según el tiempo.&#x27;
+        tip: &#x27;Es la mejor primera parada para confirmar el estado de accesos y escoger un paseo corto según el tiempo.&#x27;,
+        info: &#x27;https://portadomezio.pt/&#x27;
       },
       {
         id: &#x27;peneda&#x27;, name: &#x27;Santuário de Nossa Senhora da Peneda&#x27;, days: [4], lat: 41.9744681, lon: -8.2231284, label: &#x27;4&#x27;,
         category: &#x27;Santuario&#x27;, visit: &#x27;1 h–1 h 30 min&#x27;, image: &#x27;peneda&#x27;,
         description: &#x27;Conjunto monumental al pie de una pared granítica, con gran escalinata y capillas del viacrucis.&#x27;,
-        tip: &#x27;Subid por la avenida de capillas con calma y llevad agua; el recinto está muy expuesto al sol.&#x27;
+        tip: &#x27;Subid por la avenida de capillas con calma y llevad agua; el recinto está muy expuesto al sol.&#x27;,
+        info: &#x27;https://www.visitarcos.pt/&#x27;
       },
       {
         id: &#x27;lamas&#x27;, name: &#x27;Lamas de Mouro&#x27;, days: [4], lat: 42.0404018, lon: -8.1971271, label: &#x27;4&#x27;,
         category: &#x27;Aldea de montaña&#x27;, visit: &#x27;45–60 min&#x27;,
         description: &#x27;Pequeña aldea en el extremo norte del parque, rodeada de bosque, agua y pastos de altura.&#x27;,
-        tip: &#x27;Tomadla como parada flexible: si el día se alarga, se puede recortar para evitar la vuelta nocturna.&#x27;
+        tip: &#x27;Tomadla como parada flexible: si el día se alarga, se puede recortar para evitar la vuelta nocturna.&#x27;,
+        info: &#x27;https://www.cm-melgaco.pt/&#x27;
       },
       {
         id: &#x27;vigo-old&#x27;, name: &#x27;Casco Vello de Vigo&#x27;, days: [5], lat: 42.2385802, lon: -8.7260224, label: &#x27;5&#x27;,
@@ -1264,13 +1360,92 @@ html&gt;body{padding:0}&lt;/style&gt;
         id: &#x27;castro&#x27;, name: &#x27;Monte do Castro&#x27;, days: [5], lat: 42.231593, lon: -8.7263384, label: &#x27;5&#x27;,
         category: &#x27;Mirador urbano&#x27;, visit: &#x27;45–60 min&#x27;,
         description: &#x27;Parque elevado sobre el centro con jardines, restos de la fortaleza y vistas a la ría de Vigo.&#x27;,
-        tip: &#x27;Se puede subir andando desde el centro; calculad el desnivel y el calor del mediodía.&#x27;
+        tip: &#x27;Se puede subir andando desde el centro; calculad el desnivel y el calor del mediodía.&#x27;,
+        info: &#x27;https://www.turismodevigo.org/&#x27;
       },
       {
         id: &#x27;samil&#x27;, name: &#x27;Praia de Samil&#x27;, days: [5], lat: 42.2105336, lon: -8.7761773, label: &#x27;5&#x27;,
         category: &#x27;Playa&#x27;, visit: &#x27;1 h–2 h&#x27;, image: &#x27;samil&#x27;,
         description: &#x27;Paseo marítimo y gran arenal abierto hacia las Cíes, ideal para cerrar el viaje antes del aeropuerto.&#x27;,
-        tip: &#x27;Salid hacia el aeropuerto alrededor de las 19:15 para repostar y devolver el coche a las 20:00.&#x27;
+        tip: &#x27;Salid hacia el aeropuerto alrededor de las 19:15 para repostar y devolver el coche a las 20:00.&#x27;,
+        info: &#x27;https://www.turismodevigo.org/&#x27;
+      },
+      {
+        id: &#x27;valenca&#x27;, name: &#x27;Fortaleza de Valença&#x27;, days: [1], lat: 42.0299659, lon: -8.6453155, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Plaza fortificada · Alternativa&#x27;, visit: &#x27;1 h–1 h 30 min&#x27;,
+        description: &#x27;Fortaleza abaluartada del s. XVII sobre el Miño, frente a Tui, con un pequeño casco comercial intramuros. Desvío mínimo desde la A3 entre Vigo y Ponte de Lima.&#x27;,
+        tip: &#x27;Aparcad fuera de las murallas y entrad a pie; las callejuelas interiores se llenan de autobuses a mediodía.&#x27;,
+        info: &#x27;https://www.altominho.pt/&#x27;
+      },
+      {
+        id: &#x27;santa-luzia&#x27;, name: &#x27;Santuário de Santa Luzia (Viana do Castelo)&#x27;, days: [1], lat: 41.7014787, lon: -8.8351512, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Mirador y santuario · Alternativa&#x27;, visit: &#x27;1 h 30 min–2 h&#x27;,
+        description: &#x27;Basílica sobre Viana do Castelo con una de las panorámicas más famosas del norte: la desembocadura del Lima, la ciudad y el océano.&#x27;,
+        tip: &#x27;Se sube en coche, por escalinata o en funicular; la subida a la cúpula es estrecha, pero las vistas compensan.&#x27;,
+        info: &#x27;https://www.altominho.pt/&#x27;
+      },
+      {
+        id: &#x27;barca&#x27;, name: &#x27;Ponte da Barca: centro y praia fluvial&#x27;, days: [1, 3], lat: 41.8098471, lon: -8.4167162, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Pueblo y baño · Alternativa&#x27;, visit: &#x27;1 h–3 h&#x27;,
+        description: &#x27;El puente medieval, el jardín dos Poetas y una praia fluvial amplia y tranquila sobre el Lima, a cinco minutos de la quinta.&#x27;,
+        tip: &#x27;Es el comodín del viaje: cualquier tarde libre encaja un baño y un helado junto al puente.&#x27;,
+        info: &#x27;https://www.altominho.pt/&#x27;
+      },
+      {
+        id: &#x27;vilela&#x27;, name: &#x27;Ponte medieval de Vilela · Ecovia do Vez&#x27;, days: [2], lat: 41.9209534, lon: -8.4416872, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Paseo fluvial · Alternativa&#x27;, visit: &#x27;1 h–3 h&#x27;,
+        description: &#x27;Puente románico sobre el Vez y acceso a la ecovia: pasarelas y camino llano junto al río, con pozas para refrescarse aguas arriba.&#x27;,
+        tip: &#x27;Alternativa suave a los PR de Sistelo: caminad junto al río el tiempo que apetezca y volved sobre vuestros pasos.&#x27;,
+        info: &#x27;https://www.ecoviadovez.com/&#x27;
+      },
+      {
+        id: &#x27;valeta&#x27;, name: &#x27;Praia Fluvial da Valeta (Arcos de Valdevez)&#x27;, days: [2], lat: 41.8488574, lon: -8.4191159, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Baño y merienda · Alternativa&#x27;, visit: &#x27;1 h–3 h&#x27;,
+        description: &#x27;Playa fluvial urbana sobre el Vez, con césped, sombra, parque infantil, cafés con terraza y socorrista en verano.&#x27;,
+        tip: &#x27;Perfecta para la tarde tras la caminata de Sistelo: está en el propio centro de Arcos, de camino a casa.&#x27;,
+        info: &#x27;https://www.visitarcos.pt/&#x27;
+      },
+      {
+        id: &#x27;ermelo&#x27;, name: &#x27;Mosteiro de Ermelo&#x27;, days: [3], lat: 41.8536225, lon: -8.2892851, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Románico · Alternativa&#x27;, visit: &#x27;30–45 min&#x27;,
+        description: &#x27;Pequeña iglesia románica del s. XII junto al río, resto de un antiguo monasterio cisterciense, en un paraje muy tranquilo.&#x27;,
+        tip: &#x27;Desvío corto de camino a Soajo; se aparca en la carretera y se baja a pie por un camino con escaleras.&#x27;,
+        info: &#x27;https://www.visitarcos.pt/&#x27;
+      },
+      {
+        id: &#x27;castro-laboreiro&#x27;, name: &#x27;Castelo de Castro Laboreiro&#x27;, days: [4], lat: 42.0227123, lon: -8.158536, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Castillo y aldea · Alternativa&#x27;, visit: &#x27;1 h 30 min–2 h&#x27;,
+        description: &#x27;Ruinas de un castillo roquero sobre la aldea de Castro Laboreiro, cuna de la raza de perro homónima, con vistas amplísimas del parque.&#x27;,
+        tip: &#x27;Subida corta (15–20 min) pero empinada y sin sombra: evitad las horas centrales y llevad agua.&#x27;,
+        info: &#x27;https://www.altominho.pt/&#x27;
+      },
+      {
+        id: &#x27;melgaco&#x27;, name: &#x27;Melgaço y Solar do Alvarinho&#x27;, days: [4], lat: 42.113972, lon: -8.26013, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Villa y vino · Alternativa&#x27;, visit: &#x27;1 h–2 h&#x27;,
+        description: &#x27;La villa más septentrional de Portugal, con torre medieval y el Solar do Alvarinho: exposición y cata gratuita de vinos de la subregión Monção-Melgaço.&#x27;,
+        tip: &#x27;Buen cierre alternativo del día de Peneda: queda a unos 15 min de Lamas de Mouro, bajando ya hacia el valle del Miño.&#x27;,
+        info: &#x27;https://www.cm-melgaco.pt/&#x27;
+      },
+      {
+        id: &#x27;cies&#x27;, name: &#x27;Illas Cíes&#x27;, days: [5], lat: 42.2225, lon: -8.899, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Parque nacional · Alternativa&#x27;, visit: &#x27;Día completo&#x27;,
+        description: &#x27;Archipiélago del Parque Nacional das Illas Atlánticas, con la praia de Rodas y senderos a los faros. Ferry desde Vigo (~45 min).&#x27;,
+        tip: &#x27;Solo como plan de día completo y con autorización de la Xunta + ferry reservados con antelación; volved en un barco de media tarde para llegar con margen al vuelo de las 22:05.&#x27;,
+        info: &#x27;https://autorizacionillasatlanticas.xunta.gal/&#x27;
+      },
+      {
+        id: &#x27;museo-mar&#x27;, name: &#x27;Museo do Mar de Galicia&#x27;, days: [5], lat: 42.2241134, lon: -8.7701874, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Museo · Alternativa&#x27;, visit: &#x27;1 h 30 min–2 h&#x27;,
+        description: &#x27;Museo marítimo en Punta do Muíño (Alcabre), junto a Samil, con acuario pequeño, faro y paseo al borde de la ría.&#x27;,
+        tip: &#x27;La mejor opción cubierta del último día si el tiempo no acompaña; cierra a mediodía, comprobad horarios.&#x27;,
+        info: &#x27;https://www.turismodevigo.org/&#x27;
+      },
+      {
+        id: &#x27;castrelos&#x27;, name: &#x27;Parque de Castrelos y Pazo Quiñones de León&#x27;, days: [5], lat: 42.2123827, lon: -8.7302256, label: &#x27;A&#x27;, alt: true,
+        category: &#x27;Parque urbano · Alternativa&#x27;, visit: &#x27;1 h–1 h 30 min&#x27;,
+        description: &#x27;El gran parque de Vigo: jardines históricos del pazo, arbolado centenario, río y zonas de juego, con museo municipal de entrada gratuita.&#x27;,
+        tip: &#x27;Pausa fresca y con sombra a media tarde, muy a mano de la salida hacia el aeropuerto.&#x27;,
+        info: &#x27;https://www.turismodevigo.org/&#x27;
       }
     ];
 
@@ -1330,9 +1505,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 
     function markerIcon(point) {
       const markerDay = point.id === &#x27;quinta&#x27; ? 0 : point.days[0];
+      const markerClass = point.alt ? &#x27;trip-marker alt&#x27; : &#x27;trip-marker&#x27;;
       return L.divIcon({
         className: &#x27;&#x27;,
-        html: `&lt;span class=&quot;trip-marker&quot; style=&quot;--marker-color: ${dayColor(markerDay)}&quot; aria-hidden=&quot;true&quot;&gt;${point.label}&lt;/span&gt;`,
+        html: `&lt;span class=&quot;${markerClass}&quot; style=&quot;--marker-color: ${dayColor(markerDay)}&quot; aria-hidden=&quot;true&quot;&gt;${point.label}&lt;/span&gt;`,
         iconSize: [32, 32],
         iconAnchor: [16, 16],
         popupAnchor: [0, -15]
@@ -1379,7 +1555,13 @@ html&gt;body{padding:0}&lt;/style&gt;
       const data = itinerary[day];
       const metrics = data.metrics.map(item =&gt; `&lt;span class=&quot;viz-badge&quot;&gt;${item}&lt;/span&gt;`).join(&#x27;&#x27;);
       const stops = data.stops.map(item =&gt; `&lt;li&gt;${item}&lt;/li&gt;`).join(&#x27;&#x27;);
-      detailsNode.innerHTML = `&lt;div class=&quot;detail-head&quot;&gt;&lt;div&gt;&lt;p class=&quot;detail-subtle text-small&quot;&gt;${data.eyebrow}&lt;/p&gt;&lt;h3&gt;${data.title}&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;detail-metrics&quot;&gt;${metrics}&lt;/div&gt;&lt;ol class=&quot;stop-chain&quot; aria-label=&quot;Orden de las paradas&quot;&gt;${stops}&lt;/ol&gt;&lt;p class=&quot;trip-note&quot;&gt;${data.note}&lt;/p&gt;`;
+      const alts = data.alternatives
+        ? `&lt;h4 class=&quot;alt-title&quot;&gt;Planes alternativos&lt;/h4&gt;&lt;ul class=&quot;alt-list&quot;&gt;${data.alternatives.map(item =&gt; `&lt;li&gt;${item}&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;`
+        : &#x27;&#x27;;
+      const links = data.links
+        ? `&lt;div class=&quot;link-row&quot;&gt;${data.links.map(link =&gt; `&lt;a class=&quot;btn btn-ghost&quot; href=&quot;${link.url}&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;${link.label} ↗&lt;/a&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`
+        : &#x27;&#x27;;
+      detailsNode.innerHTML = `&lt;div class=&quot;detail-head&quot;&gt;&lt;div&gt;&lt;p class=&quot;detail-subtle text-small&quot;&gt;${data.eyebrow}&lt;/p&gt;&lt;h3&gt;${data.title}&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;detail-metrics&quot;&gt;${metrics}&lt;/div&gt;&lt;ol class=&quot;stop-chain&quot; aria-label=&quot;Orden de las paradas&quot;&gt;${stops}&lt;/ol&gt;&lt;p class=&quot;trip-note&quot;&gt;${data.note}&lt;/p&gt;${alts}${links}`;
     }
 
     function addWalkingSelection(bounds) {
@@ -1406,7 +1588,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         }
       });
 
+      const showAlts = altToggle.checked;
       points.forEach(point =&gt; {
+        if (point.alt &amp;&amp; !showAlts) return;
         if (day === 0 || point.days.includes(day)) {
           markerLayers.get(point.id).addTo(markerGroup);
           bounds.extend([point.lat, point.lon]);
@@ -1433,6 +1617,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       if (activeDay !== 0 &amp;&amp; activeDay !== 2) activeDay = 2;
       updateMap(activeDay);
     });
+
+    altToggle.addEventListener(&#x27;change&#x27;, () =&gt; updateMap(activeDay));
 
     updateMap(0);
     requestAnimationFrame(() =&gt; map.invalidateSize());
